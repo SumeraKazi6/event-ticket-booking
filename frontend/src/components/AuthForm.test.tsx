@@ -37,7 +37,7 @@ describe("AuthForm", () => {
 
     await fillAndSubmit("Log in");
 
-    expect(onSuccess).toHaveBeenCalledWith(session);
+    await vi.waitFor(() => expect(onSuccess).toHaveBeenCalledWith(session));
   });
 
   it("shows a login error", async () => {
@@ -59,7 +59,8 @@ describe("AuthForm", () => {
     await userEvent.type(screen.getByLabelText("Name"), "Asha");
     await fillAndSubmit("Create account");
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(onSuccess).toHaveBeenCalledWith(session);
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => expect(onSuccess).toHaveBeenCalledWith(session));
   });
 });
+
