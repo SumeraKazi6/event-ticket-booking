@@ -1,5 +1,7 @@
 import express from "express";
+import { errorHandler } from "./middleware/error-handler";
 import { authRouter } from "./routes/auth.routes";
+import { eventRouter } from "./routes/event.routes";
 
 export const app = express();
 app.use(express.json());
@@ -9,6 +11,5 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
-
-import { errorHandler } from "./middleware/error-handler";
+app.use("/api/events", eventRouter);
 app.use(errorHandler);
