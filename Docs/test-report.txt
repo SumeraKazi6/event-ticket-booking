@@ -1,0 +1,104 @@
+﻿
+> backend@1.0.0 coverage
+> vitest run --coverage --coverage.include=src/** --reporter=verbose
+
+
+ RUN  v3.2.7 C:/Users/Sumera/event-ticket-booking/backend
+      Coverage enabled with v8
+
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": SQLite database "test.db" at "file:./test.db"
+
+3 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+ ✓ tests/bookings.manage.test.ts > GET /api/bookings/me > requires a token 70ms
+ ✓ tests/bookings.manage.test.ts > GET /api/bookings/me > returns only the user's bookings with event details 77ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cancels the booking and returns the seats 87ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > forbids cancelling someone else's booking 77ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cannot cancel twice 103ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cannot cancel after the event has started 103ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > returns 404 for an unknown booking 89ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > returns seats only once for simultaneous cancels 118ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > stores the booking and reduces the seats 107ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > rejects invalid ticket counts 66ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > rejects more tickets than are available 48ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > rejects a past event 60ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > returns 404 for an unknown event 44ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > never oversells when two requests arrive together 71ms
+ ✓ tests/bookings.create.test.ts > Adding seats > lets an admin add seats 78ms
+ ✓ tests/bookings.create.test.ts > Adding seats > forbids regular users 53ms
+ ✓ tests/bookings.create.test.ts > Adding seats > rejects an invalid seat count 53ms
+ ✓ tests/bookings.create.test.ts > Deleting a booked event > is refused so booking records are kept 108ms
+ ✓ tests/auth.login.test.ts > POST /api/auth/login > returns a token for correct credentials 229ms
+ ✓ tests/auth.login.test.ts > POST /api/auth/login > rejects a wrong password 169ms
+ ✓ tests/auth.login.test.ts > POST /api/auth/login > gives the same error for an unknown email 102ms
+ ✓ tests/auth.login.test.ts > POST /api/auth/login > rejects missing fields 102ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > creates a user without exposing the password 138ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > stores the password as a hash 101ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > rejects a duplicate email 194ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > rejects invalid input 12ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > does not let a user make themselves admin 78ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > matches part of a name, ignoring case 79ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > filters by venue 48ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > filters by category 51ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > filters by date range, including the end date 68ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > filters by price range 67ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > never returns past events 70ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > rejects invalid filters 74ms
+ ✓ tests/setup.test.ts > CORS > allows the frontend origin 42ms
+ ✓ tests/setup.test.ts > ensureAdmin > creates an admin with a hashed password 160ms
+ ✓ tests/setup.test.ts > ensureAdmin > can be run twice without creating duplicates 164ms
+ ✓ tests/events.manage.test.ts > Managing events > requires a token to list events 41ms
+ ✓ tests/events.manage.test.ts > Managing events > lists only upcoming events, soonest first 39ms
+ ✓ tests/events.manage.test.ts > Managing events > lets an admin update an event 47ms
+ ✓ tests/events.manage.test.ts > Managing events > rejects changing to an existing code 65ms
+ ✓ tests/events.manage.test.ts > Managing events > rejects an invalid update 30ms
+ ✓ tests/events.manage.test.ts > Managing events > forbids regular users from deleting 26ms
+ ✓ tests/events.manage.test.ts > Managing events > lets an admin delete an event 32ms
+ ✓ tests/events.manage.test.ts > Managing events > returns a clear 404 for an unknown event 5ms
+ ✓ tests/events.create.test.ts > POST /api/events > requires a token 43ms
+ ✓ tests/events.create.test.ts > POST /api/events > rejects an invalid token 6ms
+ ✓ tests/events.create.test.ts > POST /api/events > forbids regular users 8ms
+ ✓ tests/events.create.test.ts > POST /api/events > lets an admin create an event 17ms
+ ✓ tests/events.create.test.ts > POST /api/events > rejects a duplicate event code 59ms
+ ✓ tests/events.create.test.ts > POST /api/events > rejects invalid details 16ms
+ ✓ tests/health.test.ts > GET /api/health > reports that the API is running 32ms
+
+ Test Files  9 passed (9)
+      Tests  52 passed (52)
+   Start at  18:40:13
+   Duration  12.98s (transform 192ms, setup 349ms, collect 3.29s, tests 3.84s, environment 2ms, prepare 905ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   93.37 |    89.62 |      92 |   93.37 |                   
+ src               |   69.81 |       60 |   71.42 |   69.81 |                   
+  app.ts           |     100 |      100 |     100 |     100 |                   
+  config.ts        |     100 |       50 |     100 |     100 | 4                 
+  db-errors.ts     |     100 |      100 |     100 |     100 |                   
+  errors.ts        |     100 |      100 |     100 |     100 |                   
+  parse-id.ts      |     100 |       50 |     100 |     100 | 6                 
+  prisma.ts        |     100 |      100 |     100 |     100 |                   
+  seed.ts          |       0 |        0 |       0 |       0 | 1-14              
+  server.ts        |       0 |        0 |       0 |       0 | 1-5               
+ src/middleware    |     100 |    76.92 |     100 |     100 |                   
+  auth.ts          |     100 |      100 |     100 |     100 |                   
+  error-handler.ts |     100 |       25 |     100 |     100 | 4-6               
+ src/routes        |     100 |    97.05 |     100 |     100 |                   
+  auth.routes.ts   |     100 |      100 |     100 |     100 |                   
+  ...ing.routes.ts |     100 |      100 |     100 |     100 |                   
+  event.routes.ts  |     100 |    95.65 |     100 |     100 | 13                
+ src/schemas       |     100 |      100 |     100 |     100 |                   
+  auth.schema.ts   |     100 |      100 |     100 |     100 |                   
+  event.schema.ts  |     100 |      100 |     100 |     100 |                   
+ src/services      |   95.74 |    92.85 |     100 |   95.74 |                   
+  admin.service.ts |     100 |      100 |     100 |     100 |                   
+  auth.service.ts  |   88.88 |    66.66 |     100 |   88.88 | 18-19             
+  ...ng.service.ts |     100 |      100 |     100 |     100 |                   
+  event.service.ts |   92.72 |     87.5 |     100 |   92.72 | 10-11,64-65       
+  login.service.ts |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
