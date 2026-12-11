@@ -22,4 +22,23 @@ describe("App", () => {
 
     expect(await screen.findByRole("heading", { name: "My Bookings" })).toBeInTheDocument();
   });
+
+  const loginAs = (role: string) => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => new Response("[]")));
+    localStorage.setItem("session", JSON.stringify({
+      token: "t", user: { id: 1, name: "Asha", email: "a@x.com", role },
+    }));
+  };
+
+  it("hides the Admin tab from regular users", () => {
+    loginAs("USER");
+    render(<App />);
+    expect(screen.queryByRole("button", { name: "Admin" })).not.toBeInTheDocument();
+  });
+
+  it("shows the Admin tab to admins", () => {
+    loginAs("ADMIN");
+    render(<App />);
+    expect(screen.getByRole("button", { name: "Admin" })).toBeInTheDocument();
+  });
 });
