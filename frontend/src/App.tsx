@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Session } from "./api";
+import { Dashboard } from "./components/Dashboard";
 import { AuthForm } from "./components/AuthForm";
 
 export function App() {
@@ -16,9 +17,10 @@ export function App() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
       {session ? (
-        <div className="text-center">
+        <div className="w-full max-w-5xl self-start">
           <p className="text-xl">Welcome, {session.user.name}</p>
-          <button className="mt-3 text-brand" onClick={() => save(null)}>Log out</button>
+          <button className="mb-4 text-brand" onClick={() => save(null)}>Log out</button>
+          <Dashboard token={session.token} />
         </div>
       ) : (
         <AuthForm onSuccess={save} />
@@ -26,3 +28,4 @@ export function App() {
     </main>
   );
 }
+
