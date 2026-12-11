@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { hasPrismaCode } from "../db-errors";
 import bcrypt from "bcryptjs";
 import { AppError } from "../errors";
 import { prisma } from "../prisma";
@@ -12,7 +12,7 @@ export async function registerUser({ name, email, password }: RegisterInput) {
       select: { id: true, name: true, email: true, role: true },
     });
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+    if (hasPrismaCode(error, "P2002")) {
       throw new AppError(409, "Email is already registered");
     }
     throw error;

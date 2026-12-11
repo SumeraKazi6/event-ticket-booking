@@ -1,13 +1,11 @@
-import { Prisma } from "@prisma/client";
+import { hasPrismaCode } from "../db-errors";
 import { AppError } from "../errors";
 import { prisma } from "../prisma";
 import { EventInput } from "../schemas/event.schema";
 
 function toAppError(error: unknown) {
-  if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    if (error.code === "P2002") return new AppError(409, "An event with this code already exists");
-    if (error.code === "P2025") return new AppError(404, "Event not found");
-  }
+  if (hasPrismaCode(error, "P2002")) return new AppError(409, "An event with this code already exists");
+  if (hasPrismaCode(error, "P2025")) return new AppError(404, "Event not found");
   return error;
 }
 
@@ -41,3 +39,4 @@ export async function deleteEvent(id: number) {
     throw toAppError(error);
   }
 }
+
