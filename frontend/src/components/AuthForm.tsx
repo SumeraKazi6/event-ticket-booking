@@ -249,9 +249,7 @@ export function AuthForm({
             </button>
           </p>
 
-          <p className="mt-12 text-center text-[10px] tracking-wide text-[#aaa69d]">
-            © {new Date().getFullYear()} TICKETHUB. ALL RIGHTS RESERVED.
-          </p>
+         
         </div>
       </div>
     </div>
