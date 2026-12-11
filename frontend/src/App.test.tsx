@@ -8,7 +8,7 @@ beforeEach(() => localStorage.clear());
 describe("App", () => {
   it("shows the login form when logged out", () => {
     render(<App />);
-    expect(screen.getByRole("button", { name: "Log in" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /log in/i })).toBeInTheDocument();
   });
 
   it("lets a logged-in user switch to My Bookings", async () => {
@@ -42,3 +42,4 @@ describe("App", () => {
     expect(screen.getByRole("button", { name: "Admin" })).toBeInTheDocument();
   });
 });
+

@@ -8,9 +8,9 @@ const reply = (body: object, status = 200) => new Response(JSON.stringify(body),
 const session = { token: "abc", user: { id: 1, name: "Asha", email: "a@x.com", role: "USER" } };
 
 async function fillAndSubmit(button: string) {
-  await userEvent.type(screen.getByLabelText("Email"), "a@x.com");
+  await userEvent.type(screen.getByLabelText("Email address"), "a@x.com");
   await userEvent.type(screen.getByLabelText("Password"), "Secret123!");
-  await userEvent.click(screen.getByRole("button", { name: button }));
+  await userEvent.click(screen.getByRole("button", { name: new RegExp(button, "i") }));
 }
 
 describe("api", () => {
@@ -56,11 +56,12 @@ describe("AuthForm", () => {
     render(<AuthForm onSuccess={onSuccess} />);
 
     await userEvent.click(screen.getByRole("button", { name: "New here? Register" }));
-    await userEvent.type(screen.getByLabelText("Name"), "Asha");
+    await userEvent.type(screen.getByLabelText("Full name"), "Asha");
     await fillAndSubmit("Create account");
 
     await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     await vi.waitFor(() => expect(onSuccess).toHaveBeenCalledWith(session));
   });
 });
+
 

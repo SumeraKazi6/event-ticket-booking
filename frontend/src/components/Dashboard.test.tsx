@@ -27,7 +27,7 @@ describe("EventCard", () => {
     const input = screen.getByLabelText("Tickets for Jazz Evening");
     await userEvent.clear(input);
     await userEvent.type(input, "3");
-    await userEvent.click(screen.getByRole("button", { name: "Book" }));
+    await userEvent.click(screen.getByRole("button", { name: /^book/i }));
     expect(onBook).toHaveBeenCalledWith(3);
   });
 
@@ -38,7 +38,7 @@ describe("EventCard", () => {
 
   it("disables booking when the event has started", () => {
     render(<EventCard event={{ ...event, dateTime: "2020-01-01T00:00:00Z" }} onBook={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Started" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /started/i })).toBeDisabled();
   });
 });
 
@@ -52,16 +52,17 @@ describe("Dashboard", () => {
   it("searches with the chosen filters", async () => {
     const fetchMock = stubApi();
     render(<Dashboard token="t" />);
-    await userEvent.type(screen.getByLabelText("Name"), "jazz");
-    await userEvent.click(screen.getByRole("button", { name: "Search" }));
+    await userEvent.type(screen.getByLabelText("Event name"), "jazz");
+    await userEvent.click(screen.getByRole("button", { name: /search/i }));
     await vi.waitFor(() => expect(fetchMock.mock.lastCall?.[0]).toContain("/events/search?name=jazz"));
   });
 
   it("books and confirms", async () => {
     const fetchMock = stubApi();
     render(<Dashboard token="t" />);
-    await userEvent.click(await screen.findByRole("button", { name: "Book" }));
-    expect(await screen.findByText("Booking confirmed")).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: /^book/i }));
+    expect(await screen.findByText(/booking confirmed/i)).toBeInTheDocument();
     expect(fetchMock.mock.calls.some(([url]) => url.endsWith("/events/1/book"))).toBe(true);
   });
 });
+

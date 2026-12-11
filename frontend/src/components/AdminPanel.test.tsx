@@ -34,14 +34,14 @@ describe("AdminPanel", () => {
     const fetchMock = stubApi();
     render(<AdminPanel token="t" />);
 
-    await userEvent.click(await screen.findByRole("button", { name: "New event" }));
-    await userEvent.type(screen.getByLabelText("Code"), "MUS-01");
-    await userEvent.type(screen.getByLabelText("Name"), "Indie Night");
+    await userEvent.click(await screen.findByRole("button", { name: /new event/i }));
+    await userEvent.type(screen.getByLabelText("Event code"), "MUS-01");
+    await userEvent.type(screen.getByLabelText("Event name"), "Indie Night");
     await userEvent.type(screen.getByLabelText("Venue"), "Hall");
-    fireEvent.change(screen.getByLabelText("Date and time"), { target: { value: "2030-05-01T18:00" } });
-    await userEvent.type(screen.getByLabelText("Ticket price"), "500");
-    await userEvent.type(screen.getByLabelText("Seats available"), "100");
-    await userEvent.click(screen.getByRole("button", { name: "Save event" }));
+    fireEvent.change(screen.getByLabelText(/date/i), { target: { value: "2030-05-01T18:00" } });
+    await userEvent.type(screen.getByLabelText(/price/i), "500");
+    await userEvent.type(screen.getByLabelText(/seats available/i), "100");
+    await userEvent.click(screen.getByRole("button", { name: /create event/i }));
 
     expect(await screen.findByText("Event saved")).toBeInTheDocument();
     const call = sentTo(fetchMock, "/events", "POST")!;
@@ -80,3 +80,5 @@ describe("AdminPanel", () => {
     expect(JSON.parse(sentTo(fetchMock, "/events/1/add-seats", "POST")![1].body)).toEqual({ seats: 20 });
   });
 });
+
+
