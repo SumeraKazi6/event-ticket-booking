@@ -11,7 +11,7 @@ export function AdminPanel({ token }: { token: string }) {
 
   const load = useCallback(async () => {
     try {
-      setEvents(await api<EventItem[]>("/events", { token }));
+      setEvents(await api<EventItem[]>("/events/all", { token }));
     } catch (err) {
       setMessage((err as Error).message);
     }
@@ -57,7 +57,7 @@ export function AdminPanel({ token }: { token: string }) {
         {events.map((e) => (
           <li key={e.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 shadow">
             <div className="flex-1">
-              <p className="font-bold">{e.name} <span className="text-xs text-slate-500">({e.code})</span></p>
+              <p className="font-bold">{e.name} <span className="text-xs text-slate-500">({e.code})</span>{new Date(e.dateTime) <= new Date() && <span className="ml-2 rounded-full bg-slate-200 px-2 py-0.5 text-xs">Past</span>}</p>
               <p className="text-sm text-slate-600">{e.venue} | {new Date(e.dateTime).toLocaleString()} | {e.seatsAvailable} seats</p>
             </div>
             <input type="number" min={1} aria-label={`Seats to add to ${e.name}`} value={seats[e.id] ?? ""}
@@ -72,3 +72,4 @@ export function AdminPanel({ token }: { token: string }) {
     </section>
   );
 }
+
