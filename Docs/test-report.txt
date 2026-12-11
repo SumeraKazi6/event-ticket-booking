@@ -13,69 +13,69 @@ Datasource "db": SQLite database "test.db" at "file:./test.db"
 
 
 No pending migrations to apply.
- ✓ tests/bookings.manage.test.ts > GET /api/bookings/me > requires a token 70ms
- ✓ tests/bookings.manage.test.ts > GET /api/bookings/me > returns only the user's bookings with event details 77ms
- ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cancels the booking and returns the seats 87ms
- ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > forbids cancelling someone else's booking 77ms
- ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cannot cancel twice 103ms
- ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cannot cancel after the event has started 103ms
- ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > returns 404 for an unknown booking 89ms
- ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > returns seats only once for simultaneous cancels 118ms
- ✓ tests/bookings.create.test.ts > Booking tickets > stores the booking and reduces the seats 107ms
- ✓ tests/bookings.create.test.ts > Booking tickets > rejects invalid ticket counts 66ms
- ✓ tests/bookings.create.test.ts > Booking tickets > rejects more tickets than are available 48ms
- ✓ tests/bookings.create.test.ts > Booking tickets > rejects a past event 60ms
- ✓ tests/bookings.create.test.ts > Booking tickets > returns 404 for an unknown event 44ms
- ✓ tests/bookings.create.test.ts > Booking tickets > never oversells when two requests arrive together 71ms
- ✓ tests/bookings.create.test.ts > Adding seats > lets an admin add seats 78ms
- ✓ tests/bookings.create.test.ts > Adding seats > forbids regular users 53ms
- ✓ tests/bookings.create.test.ts > Adding seats > rejects an invalid seat count 53ms
- ✓ tests/bookings.create.test.ts > Deleting a booked event > is refused so booking records are kept 108ms
- ✓ tests/auth.login.test.ts > POST /api/auth/login > returns a token for correct credentials 229ms
- ✓ tests/auth.login.test.ts > POST /api/auth/login > rejects a wrong password 169ms
- ✓ tests/auth.login.test.ts > POST /api/auth/login > gives the same error for an unknown email 102ms
- ✓ tests/auth.login.test.ts > POST /api/auth/login > rejects missing fields 102ms
+ ✓ tests/bookings.manage.test.ts > GET /api/bookings/me > requires a token 75ms
+ ✓ tests/bookings.manage.test.ts > GET /api/bookings/me > returns only the user's bookings with event details 95ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cancels the booking and returns the seats 105ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > forbids cancelling someone else's booking 84ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cannot cancel twice 115ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > cannot cancel after the event has started 99ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > returns 404 for an unknown booking 101ms
+ ✓ tests/bookings.manage.test.ts > POST /api/bookings/:id/cancel > returns seats only once for simultaneous cancels 125ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > stores the booking and reduces the seats 105ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > rejects invalid ticket counts 68ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > rejects more tickets than are available 41ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > rejects a past event 61ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > returns 404 for an unknown event 56ms
+ ✓ tests/bookings.create.test.ts > Booking tickets > never oversells when two requests arrive together 65ms
+ ✓ tests/bookings.create.test.ts > Adding seats > lets an admin add seats 68ms
+ ✓ tests/bookings.create.test.ts > Adding seats > forbids regular users 55ms
+ ✓ tests/bookings.create.test.ts > Adding seats > rejects an invalid seat count 50ms
+ ✓ tests/bookings.create.test.ts > Deleting a booked event > is refused so booking records are kept 109ms
+ ✓ tests/auth.login.test.ts > POST /api/auth/login > returns a token for correct credentials 230ms
+ ✓ tests/auth.login.test.ts > POST /api/auth/login > rejects a wrong password 158ms
+ ✓ tests/auth.login.test.ts > POST /api/auth/login > gives the same error for an unknown email 101ms
+ ✓ tests/auth.login.test.ts > POST /api/auth/login > rejects missing fields 91ms
  ✓ tests/auth.register.test.ts > POST /api/auth/register > creates a user without exposing the password 138ms
- ✓ tests/auth.register.test.ts > POST /api/auth/register > stores the password as a hash 101ms
- ✓ tests/auth.register.test.ts > POST /api/auth/register > rejects a duplicate email 194ms
- ✓ tests/auth.register.test.ts > POST /api/auth/register > rejects invalid input 12ms
- ✓ tests/auth.register.test.ts > POST /api/auth/register > does not let a user make themselves admin 78ms
- ✓ tests/events.search.test.ts > GET /api/events/search > matches part of a name, ignoring case 79ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > stores the password as a hash 91ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > rejects a duplicate email 191ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > rejects invalid input 15ms
+ ✓ tests/auth.register.test.ts > POST /api/auth/register > does not let a user make themselves admin 81ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > matches part of a name, ignoring case 84ms
  ✓ tests/events.search.test.ts > GET /api/events/search > filters by venue 48ms
- ✓ tests/events.search.test.ts > GET /api/events/search > filters by category 51ms
- ✓ tests/events.search.test.ts > GET /api/events/search > filters by date range, including the end date 68ms
- ✓ tests/events.search.test.ts > GET /api/events/search > filters by price range 67ms
- ✓ tests/events.search.test.ts > GET /api/events/search > never returns past events 70ms
- ✓ tests/events.search.test.ts > GET /api/events/search > rejects invalid filters 74ms
- ✓ tests/setup.test.ts > CORS > allows the frontend origin 42ms
- ✓ tests/setup.test.ts > ensureAdmin > creates an admin with a hashed password 160ms
- ✓ tests/setup.test.ts > ensureAdmin > can be run twice without creating duplicates 164ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > filters by category 47ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > filters by date range, including the end date 48ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > filters by price range 58ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > never returns past events 56ms
+ ✓ tests/events.search.test.ts > GET /api/events/search > rejects invalid filters 56ms
+ ✓ tests/setup.test.ts > CORS > allows the frontend origin 39ms
+ ✓ tests/setup.test.ts > ensureAdmin > creates an admin with a hashed password 151ms
+ ✓ tests/setup.test.ts > ensureAdmin > can be run twice without creating duplicates 165ms
  ✓ tests/events.manage.test.ts > Managing events > requires a token to list events 41ms
  ✓ tests/events.manage.test.ts > Managing events > lists only upcoming events, soonest first 39ms
- ✓ tests/events.manage.test.ts > Managing events > lets an admin update an event 47ms
- ✓ tests/events.manage.test.ts > Managing events > rejects changing to an existing code 65ms
- ✓ tests/events.manage.test.ts > Managing events > rejects an invalid update 30ms
- ✓ tests/events.manage.test.ts > Managing events > forbids regular users from deleting 26ms
- ✓ tests/events.manage.test.ts > Managing events > lets an admin delete an event 32ms
- ✓ tests/events.manage.test.ts > Managing events > returns a clear 404 for an unknown event 5ms
- ✓ tests/events.create.test.ts > POST /api/events > requires a token 43ms
+ ✓ tests/events.manage.test.ts > Managing events > lets an admin update an event 49ms
+ ✓ tests/events.manage.test.ts > Managing events > rejects changing to an existing code 67ms
+ ✓ tests/events.manage.test.ts > Managing events > rejects an invalid update 29ms
+ ✓ tests/events.manage.test.ts > Managing events > forbids regular users from deleting 21ms
+ ✓ tests/events.manage.test.ts > Managing events > lets an admin delete an event 41ms
+ ✓ tests/events.manage.test.ts > Managing events > returns a clear 404 for an unknown event 8ms
+ ✓ tests/events.create.test.ts > POST /api/events > requires a token 44ms
  ✓ tests/events.create.test.ts > POST /api/events > rejects an invalid token 6ms
- ✓ tests/events.create.test.ts > POST /api/events > forbids regular users 8ms
+ ✓ tests/events.create.test.ts > POST /api/events > forbids regular users 7ms
  ✓ tests/events.create.test.ts > POST /api/events > lets an admin create an event 17ms
- ✓ tests/events.create.test.ts > POST /api/events > rejects a duplicate event code 59ms
+ ✓ tests/events.create.test.ts > POST /api/events > rejects a duplicate event code 60ms
  ✓ tests/events.create.test.ts > POST /api/events > rejects invalid details 16ms
- ✓ tests/health.test.ts > GET /api/health > reports that the API is running 32ms
+ ✓ tests/health.test.ts > GET /api/health > reports that the API is running 31ms
 
  Test Files  9 passed (9)
       Tests  52 passed (52)
-   Start at  18:40:13
-   Duration  12.98s (transform 192ms, setup 349ms, collect 3.29s, tests 3.84s, environment 2ms, prepare 905ms)
+   Start at  18:40:58
+   Duration  12.59s (transform 172ms, setup 351ms, collect 3.05s, tests 3.81s, environment 1ms, prepare 914ms)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   93.37 |    89.62 |      92 |   93.37 |                   
+All files          |   93.37 |    89.71 |      92 |   93.37 |                   
  src               |   69.81 |       60 |   71.42 |   69.81 |                   
   app.ts           |     100 |      100 |     100 |     100 |                   
   config.ts        |     100 |       50 |     100 |     100 | 4                 
@@ -95,10 +95,10 @@ All files          |   93.37 |    89.62 |      92 |   93.37 |
  src/schemas       |     100 |      100 |     100 |     100 |                   
   auth.schema.ts   |     100 |      100 |     100 |     100 |                   
   event.schema.ts  |     100 |      100 |     100 |     100 |                   
- src/services      |   95.74 |    92.85 |     100 |   95.74 |                   
+ src/services      |   95.74 |    93.02 |     100 |   95.74 |                   
   admin.service.ts |     100 |      100 |     100 |     100 |                   
   auth.service.ts  |   88.88 |    66.66 |     100 |   88.88 | 18-19             
   ...ng.service.ts |     100 |      100 |     100 |     100 |                   
-  event.service.ts |   92.72 |     87.5 |     100 |   92.72 | 10-11,64-65       
+  event.service.ts |   92.72 |    88.23 |     100 |   92.72 | 10-11,64-65       
   login.service.ts |     100 |      100 |     100 |     100 |                   
 -------------------|---------|----------|---------|---------|-------------------
