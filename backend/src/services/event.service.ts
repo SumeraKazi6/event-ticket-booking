@@ -1,7 +1,7 @@
 import { hasPrismaCode } from "../db-errors";
 import { AppError } from "../errors";
 import { prisma } from "../prisma";
-import { EventInput } from "../schemas/event.schema";
+import { EventInput, SearchInput } from "../schemas/event.schema";
 
 function toAppError(error: unknown) {
   if (hasPrismaCode(error, "P2002")) return new AppError(409, "An event with this code already exists");
@@ -40,3 +40,17 @@ export async function deleteEvent(id: number) {
   }
 }
 
+
+
+export function searchEvents({ name, venue, category, from, to, minPrice, maxPrice }: SearchInput) {
+  return prisma.event.findMany({
+    where: {
+      name: { contains: name },
+      venue: { contains: venue },
+      category,
+      dateTime: { gt: new Date(), gte: from, lte: to },
+      ticketPrice: { gte: minPrice, lte: maxPrice },
+    },
+    orderBy: { dateTime: "asc" },
+  });
+}

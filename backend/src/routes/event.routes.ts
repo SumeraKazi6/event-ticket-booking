@@ -2,7 +2,7 @@ import { Router } from "express";
 import { ZodError } from "zod";
 import { AppError } from "../errors";
 import { requireAdmin, requireAuth } from "../middleware/auth";
-import { eventSchema } from "../schemas/event.schema";
+import { eventSchema, searchSchema } from "../schemas/event.schema";
 import * as events from "../services/event.service";
 
 const updateSchema = eventSchema.partial().refine((value) => Object.keys(value).length > 0);
@@ -38,4 +38,11 @@ eventRouter.put("/:id", requireAdmin, async (req, res) => {
 eventRouter.delete("/:id", requireAdmin, async (req, res) => {
   await events.deleteEvent(parseId(req.params.id));
   res.status(204).end();
+});
+
+
+eventRouter.get("/search", async (req, res) => {
+  const parsed = searchSchema.safeParse(req.query);
+  if (!parsed.success) throw new AppError(400, "Invalid search filters");
+  res.json(await events.searchEvents(parsed.data));
 });
