@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Session } from "./api";
+import { AdminPanel } from "./components/AdminPanel";
 import { AuthForm } from "./components/AuthForm";
 import { Dashboard } from "./components/Dashboard";
 import { MyBookings } from "./components/MyBookings";
 
-type Tab = "events" | "bookings";
+type Tab = "events" | "bookings" | "admin";
 
 export function App() {
   const [session, setSession] = useState<Session | null>(() =>
@@ -41,11 +42,15 @@ export function App() {
           <span className="mr-4 text-xl font-bold text-brand">TicketHub</span>
           {tabButton("events", "Events")}
           {tabButton("bookings", "My Bookings")}
+          {session.user.role === "ADMIN" && tabButton("admin", "Admin")}
           <span className="ml-auto text-sm">Hi, {session.user.name}</span>
           <button className="text-sm text-brand" onClick={() => save(null)}>Log out</button>
         </header>
-        {tab === "events" ? <Dashboard token={session.token} /> : <MyBookings token={session.token} />}
+        {tab === "events" && <Dashboard token={session.token} />}
+        {tab === "bookings" && <MyBookings token={session.token} />}
+        {tab === "admin" && <AdminPanel token={session.token} />}
       </div>
     </main>
   );
 }
+
