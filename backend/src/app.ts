@@ -9,3 +9,6 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+
+import { errorHandler } from "./middleware/error-handler";
+app.use(errorHandler);
