@@ -60,3 +60,7 @@ eventRouter.post("/:id/add-seats", requireAdmin, async (req, res) => {
 });
 
 
+
+eventRouter.get("/all", requireAdmin, async (_req, res) => {
+  res.json(await events.listAllEvents());
+});
