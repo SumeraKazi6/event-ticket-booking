@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Theme colours: change these two lines to restyle the app. */
+@theme {
+  --color-brand: #4f46e5;
+  --color-brand-dark: #3730a3;
+}
