@@ -13,14 +13,14 @@ describe("EventForm", () => {
     const onSubmit = vi.fn();
     render(<EventForm onSubmit={onSubmit} />);
 
-    await userEvent.type(screen.getByLabelText("Code"), "MUS-01");
-    await userEvent.type(screen.getByLabelText("Name"), "Indie Night");
+    await userEvent.type(screen.getByLabelText("Event code"), "MUS-01");
+    await userEvent.type(screen.getByLabelText("Event name"), "Indie Night");
     await userEvent.type(screen.getByLabelText("Venue"), "Hall");
-    await userEvent.selectOptions(screen.getByLabelText("Category"), "SPORTS");
-    fireEvent.change(screen.getByLabelText("Date and time"), { target: { value: "2030-05-01T18:00" } });
-    await userEvent.type(screen.getByLabelText("Ticket price"), "500");
-    await userEvent.type(screen.getByLabelText("Seats available"), "100");
-    await userEvent.click(screen.getByRole("button", { name: "Save event" }));
+    await userEvent.selectOptions(screen.getByLabelText(/category/i), "SPORTS");
+    fireEvent.change(screen.getByLabelText(/date/i), { target: { value: "2030-05-01T18:00" } });
+    await userEvent.type(screen.getByLabelText(/price/i), "500");
+    await userEvent.type(screen.getByLabelText(/seats available/i), "100");
+    await userEvent.click(screen.getByRole("button", { name: /create event/i }));
 
     expect(onSubmit).toHaveBeenCalledWith({
       code: "MUS-01", name: "Indie Night", venue: "Hall", category: "SPORTS",
@@ -31,14 +31,16 @@ describe("EventForm", () => {
   it("is prefilled when editing", async () => {
     const onSubmit = vi.fn();
     render(<EventForm initial={event} onSubmit={onSubmit} />);
-    expect(screen.getByLabelText("Name")).toHaveValue("Jazz Evening");
+    expect(screen.getByLabelText("Event name")).toHaveValue("Jazz Evening");
 
-    await userEvent.clear(screen.getByLabelText("Name"));
-    await userEvent.type(screen.getByLabelText("Name"), "Renamed");
-    await userEvent.click(screen.getByRole("button", { name: "Save event" }));
+    await userEvent.clear(screen.getByLabelText("Event name"));
+    await userEvent.type(screen.getByLabelText("Event name"), "Renamed");
+    await userEvent.click(screen.getByRole("button", { name: /save/i }));
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ name: "Renamed", ticketPrice: 500, seatsAvailable: 10 }),
     );
   });
 });
+
+
