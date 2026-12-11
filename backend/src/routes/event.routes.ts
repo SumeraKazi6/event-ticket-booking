@@ -2,6 +2,7 @@ import { Router } from "express";
 import { z, ZodError } from "zod";
 import { AppError } from "../errors";
 import { requireAdmin, requireAuth } from "../middleware/auth";
+import { parseId } from "../parse-id";
 import { eventSchema, searchSchema } from "../schemas/event.schema";
 import { bookTickets } from "../services/booking.service";
 import * as events from "../services/event.service";
@@ -10,12 +11,6 @@ const updateSchema = eventSchema.partial().refine((value) => Object.keys(value).
 
 const invalidField = (error: ZodError) =>
   new AppError(400, `Invalid event field: ${error.issues[0].path.join(".") || "body"}`);
-
-function parseId(value: unknown): number {
-  const id = Number(value);
-  if (!Number.isInteger(id) || id < 1) throw new AppError(404, "Event not found");
-  return id;
-}
 
 export const eventRouter = Router();
 eventRouter.use(requireAuth);
@@ -63,4 +58,5 @@ eventRouter.post("/:id/add-seats", requireAdmin, async (req, res) => {
   if (!seats.success) throw new AppError(400, "Seats must be a whole number of at least 1");
   res.json(await events.addSeats(parseId(req.params.id), seats.data));
 });
+
 

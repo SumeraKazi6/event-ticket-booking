@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { AppError } from "../errors";
+import { parseId } from "../parse-id";
 import { requireAuth } from "../middleware/auth";
 import { cancelBooking, listBookings } from "../services/booking.service";
 
@@ -11,7 +11,6 @@ bookingRouter.get("/me", async (_req, res) => {
 });
 
 bookingRouter.post("/:id/cancel", async (req, res) => {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id < 1) throw new AppError(404, "Booking not found");
-  res.json(await cancelBooking(res.locals.user.userId, id));
+  res.json(await cancelBooking(res.locals.user.userId, parseId(req.params.id, "Booking")));
 });
+
