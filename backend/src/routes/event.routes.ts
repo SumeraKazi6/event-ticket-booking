@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { ZodError } from "zod";
+import { z, ZodError } from "zod";
 import { AppError } from "../errors";
 import { requireAdmin, requireAuth } from "../middleware/auth";
 import { eventSchema, searchSchema } from "../schemas/event.schema";
+import { bookTickets } from "../services/booking.service";
 import * as events from "../services/event.service";
 
 const updateSchema = eventSchema.partial().refine((value) => Object.keys(value).length > 0);
@@ -46,3 +47,20 @@ eventRouter.get("/search", async (req, res) => {
   if (!parsed.success) throw new AppError(400, "Invalid search filters");
   res.json(await events.searchEvents(parsed.data));
 });
+
+
+const positiveInt = z.number().int().min(1);
+
+eventRouter.post("/:id/book", async (req, res) => {
+  const tickets = positiveInt.safeParse(req.body?.tickets);
+  if (!tickets.success) throw new AppError(400, "Tickets must be a whole number of at least 1");
+  const booking = await bookTickets(res.locals.user.userId, parseId(req.params.id), tickets.data);
+  res.status(201).json(booking);
+});
+
+eventRouter.post("/:id/add-seats", requireAdmin, async (req, res) => {
+  const seats = positiveInt.safeParse(req.body?.seats);
+  if (!seats.success) throw new AppError(400, "Seats must be a whole number of at least 1");
+  res.json(await events.addSeats(parseId(req.params.id), seats.data));
+});
+
