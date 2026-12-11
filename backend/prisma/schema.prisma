@@ -19,6 +19,7 @@ model User {
   passwordHash String
   role         Role     @default(USER)
   createdAt    DateTime @default(now())
+  bookings     Booking[]
 }
 
 enum Category {
@@ -38,4 +39,22 @@ model Event {
   dateTime       DateTime
   ticketPrice    Int
   seatsAvailable Int
+  bookings       Booking[]
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model Booking {
+  id         Int           @id @default(autoincrement())
+  user       User          @relation(fields: [userId], references: [id])
+  userId     Int
+  event      Event         @relation(fields: [eventId], references: [id])
+  eventId    Int
+  tickets    Int
+  totalPrice Int
+  status     BookingStatus @default(CONFIRMED)
+  createdAt  DateTime      @default(now())
 }
