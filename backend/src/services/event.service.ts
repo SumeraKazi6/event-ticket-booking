@@ -64,3 +64,7 @@ export async function addSeats(id: number, seats: number) {
     throw toAppError(error);
   }
 }
+
+export function listAllEvents() {
+  return prisma.event.findMany({ orderBy: { dateTime: "desc" } });
+}
