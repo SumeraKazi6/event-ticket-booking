@@ -6,9 +6,9 @@ This folder documents how AI tools were used in this project. The **complete, un
 
 | # | Tool | Used for | Full conversation |
 |---|---|---|---|
-| 1 | Claude (Anthropic) | Planning, backend, tests (TDD), frontend logic, test report, README, deployment settings, Git commands | https://claude.ai/chat/efa5dd9b-4057-4d36-a783-f12010f335b1 |
-| 2 | ChatGPT (OpenAI), first conversation | Visual redesign of the frontend | https://chatgpt.com/c/6b1c61e6-4568-83ec-ba7e-a77ac1a9221a |
-| 3 | ChatGPT (OpenAI), second conversation | Deployment (Railway and Vercel) and Git commands | https://chatgpt.com/c/6b1c4758-ee84-83ee-b877-0fe186eb31bc |
+| 1 | Claude (Anthropic) | Planning, backend, tests (TDD), frontend logic, test report, README, deployment settings, Git commands | https://claude.ai/share/e5960809-145e-443c-9e96-1875031fa419 |
+| 2 | ChatGPT (OpenAI), first conversation | Visual redesign of the frontend | https://chatgpt.com/share/6b1d6905-5374-83e8-8238-66b90c1b5a0c |
+| 3 | ChatGPT (OpenAI), second conversation | Deployment (Railway and Vercel) and Git commands | https://chatgpt.com/share/6b1d6998-ad34-83e8-97fd-912b1c1896be |
 
 ## 2. How AI was used, step by step
 
