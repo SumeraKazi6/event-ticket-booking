@@ -11,7 +11,9 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "seed": "tsx src/seed.ts",
-    "coverage": "vitest run --coverage --coverage.include=src/** --reporter=verbose"
+    "coverage": "vitest run --coverage --coverage.include=src/** --reporter=verbose",
+    "start": "node dist/server.js",
+    "start:render": "prisma migrate deploy && node dist/seed.js && node dist/server.js"
   },
   "keywords": [],
   "author": "",
