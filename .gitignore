@@ -4,3 +4,9 @@ coverage/
 .env
 *.db
 *.db-journal
+
+*.pem
+*.pub
+id_rsa*
+id_ed25519*
+railway.cmd*
