@@ -7,7 +7,8 @@ This folder documents how AI tools were used in this project. The **complete, un
 | # | Tool | Used for | Full conversation |
 |---|---|---|---|
 | 1 | Claude (Anthropic) | Planning, backend, tests (TDD), frontend logic, test report, README, deployment settings, Git commands | https://claude.ai/chat/efa5dd9b-4057-4d36-a783-f12010f335b1 |
-| 2 | ChatGPT (OpenAI) | Visual redesign of the frontend | https://chatgpt.com/c/6b1c61e6-4568-83ec-ba7e-a77ac1a9221a |
+| 2 | ChatGPT (OpenAI), first conversation | Visual redesign of the frontend | https://chatgpt.com/c/6b1c61e6-4568-83ec-ba7e-a77ac1a9221a |
+| 3 | ChatGPT (OpenAI), second conversation | Deployment (Railway and Vercel) and Git commands | https://chatgpt.com/c/6b1c4758-ee84-83ee-b877-0fe186eb31bc |
 
 ## 2. How AI was used, step by step
 
@@ -30,7 +31,8 @@ This folder documents how AI tools were used in this project. The **complete, un
 | 15 | Admin panel and event form logic | Claude | Tests and components | Tried the admin flow in the browser | admin panel |
 | 16 | Frontend visual redesign | ChatGPT | Redesigned the login and registration page, dashboard, event cards, navigation bar, admin panel and event form with a bronze, champagne gold and ivory palette | Reviewed and integrated the changes; updated the component tests after labels were renamed (Claude helped diagnose) | Redesign authentication UI, redesign admin panel, update component tests |
 | 17 | Test report and README | Claude | Report generator that produces tables; README structure | Wrote the Reflection in my own words (Claude corrected grammar) | TEST_REPORT, README |
-| 18 | Deployment | Claude and my own work | Claude suggested the Railway start script and settings | Chose Railway and Vercel and created both deployments myself | production start script |
+| 18 | Deployment (Railway and Vercel) | ChatGPT and Claude | ChatGPT helped with the deployment steps (second ChatGPT conversation); Claude suggested the Railway start script and settings | Chose Railway and Vercel and created both deployments myself | production start script, frontend .env.production |
+| 19 | Git and GitHub commands | Claude and ChatGPT | Claude gave the commit and push commands throughout the project; ChatGPT helped with some Git commands in its second conversation | Ran every command and wrote the commit history | all commits |
 
 ## 3. Commit co-author trailers
 
@@ -40,4 +42,5 @@ Commits where an AI tool helped include a `Co-authored-by` trailer. List them wi
 git log --grep="Co-authored-by" --oneline
 ~~~
 
-Note: some early frontend redesign commits (for example "Redesign authentication UI") were made without the trailer. ChatGPT helped with those, as described in row 16.
+Note: some commits where ChatGPT helped (the frontend redesign, and help with deployment and Git commands) were made without the trailer. The chats listed in section 1 document that help.
+

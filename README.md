@@ -121,11 +121,12 @@ The git history follows Red, Green, Refactor: each feature starts with a failing
 
 ## My AI Usage
 
-**Tools used:** Claude (Anthropic) and ChatGPT (OpenAI). The detailed usage table and the links to both full conversations are in [prompts/README.md](prompts/README.md).
+**Tools used:** Claude (Anthropic) and ChatGPT (OpenAI). The detailed usage table and the links to all the full conversations are in [prompts/README.md](prompts/README.md).
 
 **How I used them:**
 - **Claude:** Helped to plan the project structure and build order; helped with the backend (API, database, authentication, business rules), the React components' logic, and the tests, which I ran and committed step by step in a Red, Green, Refactor pattern. It also helped me with deployment.
 - **ChatGPT:** helped me redesign the whole frontend visually: the login and registration page, dashboard, event cards, navigation bar, admin panel and event form, using a bronze, champagne gold and ivory colour palette. I reviewed and integrated those changes.
+- **ChatGPT (a second, separate conversation):** helped me with deployment (Railway and Vercel) and some Git commands.
 - Commits where an AI helped include a `Co-authored-by` trailer.
 - The redesign renamed some labels and buttons, which broke the component tests that Claude had helped write. I updated the tests to the new wording in a separate commit.
 
@@ -136,4 +137,5 @@ However, I learned that AI-generated code should not be accepted blindly. Someti
 Following Test-Driven Development (TDD) helped me identify cases where the implementation failed to meet the expected behavior. Writing and running tests helped me understand potential failure scenarios, validate the requirements, and refine the implementation until the tests passed.
 
 Going forward, I want to improve my understanding of code architecture, folder organization and maintainable design principles. I also plan to extend this project with additional features while maintaining good test coverage and code quality.
+
 
