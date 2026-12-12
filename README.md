@@ -129,9 +129,9 @@ The git history follows Red, Green, Refactor: each feature starts with a failing
 - Commits where an AI helped include a `Co-authored-by` trailer.
 - The redesign renamed some labels and buttons, which broke the component tests that Claude had helped write. I updated the tests to the new wording in a separate commit.
 
-**Reflection:** AI played a major role in building this project. It helped me generate boilerplate code, establish the folder structure, implement features, and style the user interface, which made development faster.
+**Reflection:** AI played a major role in building this project. It helped me generate boilerplate code, establish the folder structure, implement features, and style the user interface, deployment, which made development faster.
 
-However, I learned that AI-generated code should not be accepted blindly. Sometimes the code did not match my requirements, followed generic patterns, or introduced unnecessary complexity. I reviewed the suggestions, modified the structure, variable naming, and coding style to suit my preferences, and used only the solutions that made sense for the project.
+However, I learned that AI-generated code should not be accepted blindly. Sometimes the code did not match my requirements, followed generic patterns, or with the UI design. I reviewed the suggestions, modified the structure, variable naming, and look of the forntend to suit my preferences, and used only the solutions that made sense for the project.
 
 Following Test-Driven Development (TDD) helped me identify cases where the implementation failed to meet the expected behavior. Writing and running tests helped me understand potential failure scenarios, validate the requirements, and refine the implementation until the tests passed.
 
